@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz Website</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+        }
+
+        .quiz-container {
+            width: 650px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+            margin-top: 40px;
+        }
+
+        #timer {
+            font-size: 22px;
+            text-align: center;
+            color: darkblue;
+            margin-bottom: 10px;
+        }
+
+        .question {
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .option {
+            display: block;
+            background: #e7ecf3;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #d0d8e8;
+        }
+
+        .correct {
+            background: green;
+            color: white;
+        }
+
+        .wrong {
+            background: red;
+            color: white;
+        }
+
+        #explanation {
+            background: #fff3cd;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            border: none;
+            background: darkblue;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="quiz-container">
+    <div id="timer">Time: 00:00</div>
+
+    <div class="question" id="question"></div>
+
+    <div id="options"></div>
+
+    <div id="explanation"></div>
+
+    <div class="buttons">
+        <button onclick="prevQuestion()">Previous</button>
+        <button onclick="nextQuestion()">Next</button>
+    </div>
+</div>
+
+<script>
+let quiz = [
+
+{
+q: "The PAF Act is a ______ law created specifically for Pakistan Air Force personnel.",
+options: ["Civil", "Criminal", "Special and substantive", "International"],
+answer: 2,
+exp: "The PAF Act is a special and substantive law made specifically for Pakistan Air Force personnel to regulate their service, discipline, duties, and powers."
+},
+{
+q: "The PAF Act defines and regulates the ______ of persons subject to PAF Act.",
+options: ["Salaries only", "Rights, duties and powers", "Leave only", "Promotions only"],
+answer: 1,
+exp: "The PAF Act defines the rights, duties, powers, responsibilities and legal position of persons who are subject to the Act."
+},
+{
+q: "Air Force Law provides guidance in administration of service matters and ______.",
+options: ["Sports activities", "Military justice system", "Trade system", "Education system"],
+answer: 1,
+exp: "Air Force Law not only deals with administrative matters but also explains the military justice system and discipline in the Air Force."
+},
+{
+q: "Military personnel are subject to ______ discipline as compared to civilians.",
+options: ["Less", "Equal", "Strict", "No"],
+answer: 2,
+exp: "Military personnel are subject to strict discipline because the armed forces require order, obedience, and responsibility at all times."
+},
+{
+q: "Discipline in Air Force is imposed by ______.",
+options: ["Army Act", "Naval Ordinance", "PAF Act, Rules and Regulations", "Civil Law"],
+answer: 2,
+exp: "Discipline in Pakistan Air Force is maintained under PAF Act, PAF Rules and Regulations."
+},
+
+// Part 2
+{
+q: "The objective of Air Force Law is ______.",
+options: ["One-fold", "Two-fold", "Three-fold", "Four-fold"],
+answer: 1,
+exp: "The objective of Air Force Law is two-fold: maintenance of discipline and administration of service matters."
+},
+{
+q: "The first objective of Air Force Law is maintenance of ______.",
+options: ["Salary", "Discipline", "Leave", "Promotion"],
+answer: 1,
+exp: "The primary objective of Air Force Law is to maintain discipline in the Air Force."
+},
+{
+q: "The second objective of Air Force Law is administrative matters like enrolment, discharge and ______.",
+options: ["Training", "Retirement", "Punishment", "Transfer"],
+answer: 1,
+exp: "Administrative matters include enrolment, discharge, retirement, promotion and other service matters."
+},
+{
+q: "In practice, Air Force Law is often used with reference to ______ provisions.",
+options: ["Educational", "Medical", "Disciplinary", "Financial"],
+answer: 2,
+exp: "Air Force Law is mostly used in disciplinary matters like punishments, offences and discipline cases."
+},
+
+// Part 3 Dual Liability
+{
+q: "Members of armed forces are subject to ______ codes of law.",
+options: ["One", "Two", "Three", "Four"],
+answer: 1,
+exp: "Armed forces members are subject to two laws: Civil Law and Military Law. This is called dual liability."
+},
+{
+q: "As ordinary citizens, Air Force personnel are subject to ______ law.",
+options: ["Military law", "Civil law", "International law", "Air law"],
+answer: 1,
+exp: "As citizens of Pakistan, Air Force personnel are subject to Civil Law when not dealing with military duties."
+},
+{
+q: "The military code for Air Force is called ______.",
+options: ["Army Law", "Naval Law", "Air Force Law", "Civil Law"],
+answer: 2,
+exp: "The military legal system for Air Force personnel is called Air Force Law or PAF Act."
+},
+
+// History
+{
+q: "History of Air Force starts from the art of ______.",
+options: ["Rocketing", "Ballooning", "Sailing", "Driving"],
+answer: 1,
+exp: "The history of air force started from ballooning when humans first used balloons to fly in the air."
+},
+{
+q: "Man’s first powered flight took place on ______.",
+options: ["14 August 1947", "1 April 1918", "17 December 1903", "23 March 1958"],
+answer: 2,
+exp: "The Wright brothers made the first powered flight on 17 December 1903."
+},
+{
+q: "Royal Air Force became an independent service on ______.",
+options: ["14 August 1947", "1 April 1918", "17 December 1903", "23 March 1958"],
+answer: 1,
+exp: "Royal Air Force became an independent service on 1 April 1918 in the United Kingdom."
+},
+{
+q: "The Skeene Committee was formed in ______.",
+options: ["1918", "1926", "1932", "1947"],
+answer: 1,
+exp: "The Skeene Committee was formed in 1926 to study Indianization of the armed forces."
+},
+{
+q: "Quaid-e-Azam was a member of ______.",
+options: ["Naval Committee", "Air Committee", "Skeene Committee", "Army Committee"],
+answer: 2,
+exp: "Quaid-e-Azam Muhammad Ali Jinnah was a member of the Skeene Committee."
+},
+{
+q: "Indian Air Force Act was passed in ______.",
+options: ["1911", "1932", "1947", "1953"],
+answer: 1,
+exp: "The Indian Air Force Act was passed in 1932."
+},
+{
+q: "Indian Air Force Act came into being on ______.",
+options: ["1 April 1933", "14 August 1947", "23 March 1958", "1 April 1918"],
+answer: 0,
+exp: "The Indian Air Force Act came into force on 1 April 1933."
+},
+{
+q: "Royal Pakistan Air Force became the air arm of Pakistan on ______.",
+options: ["23 March 1958", "1 April 1933", "14 August 1947", "1953"],
+answer: 2,
+exp: "Royal Pakistan Air Force became the air arm of Pakistan on 14 August 1947."
+},
+
+// Background PAF Act
+{
+q: "The PAF Act was passed in ______.",
+options: ["1947", "1952", "1953", "1957"],
+answer: 2,
+exp: "The Pakistan Air Force Act was passed in 1953."
+},
+{
+q: "PAF Act Rules were made in ______.",
+options: ["1953", "1957", "1958", "1960"],
+answer: 1,
+exp: "PAF Act Rules were made in 1957."
+},
+{
+q: "PAF Act came into operation on ______.",
+options: ["14 August 1947", "23 March 1958", "1 April 1933", "1953"],
+answer: 1,
+exp: "The PAF Act came into operation on 23 March 1958."
+},
+{
+q: "The PAF Act replaced ______.",
+options: ["Army Act", "Naval Act", "Indian Air Force Act 1932", "British Act"],
+answer: 2,
+exp: "The PAF Act replaced the Indian Air Force Act 1932."
+},
+
+// Persons Subject
+{
+q: "According to Section 2 of PAF Act, the following persons are subject to PAF Act except ______.",
+options: ["Officers", "Airmen", "Civilians unrelated to defence", "Warrant Officers"],
+answer: 2,
+exp: "Civilians unrelated to defence are not subject to PAF Act."
+},
+{
+q: "Persons on reserve list are subject to PAF Act when ______.",
+options: ["On leave", "Called for duty", "Retired", "Sick"],
+answer: 1,
+exp: "Reserve personnel become subject to PAF Act when they are called for duty."
+},
+{
+q: "Army/Navy personnel ______ to PAF are subject to PAF Act.",
+options: ["Transferred", "Seconded", "Promoted", "Retired"],
+answer: 1,
+exp: "Army or Navy personnel seconded to PAF are subject to PAF Act."
+},
+{
+q: "PAF civilian employees are subject to PAF Act while on ______.",
+options: ["Leave", "Active service", "Holiday", "Home"],
+answer: 1,
+exp: "PAF civilian employees are subject to PAF Act while on active service."
+},
+{
+q: "Civilians can be subject to PAF Act if they commit offence under ______.",
+options: ["Income Tax Act", "Official Secrets Act 1923", "Traffic Law", "Civil Law"],
+answer: 1,
+exp: "Civilians can be subject to PAF Act if they commit an offence under Official Secrets Act 1923."
+}
+
+];
+
+let current = 0;
+
+function loadQuestion() {
+    document.getElementById("question").innerText = quiz[current].q;
+
+    let optionsHtml = "";
+    quiz[current].options.forEach((opt, index) => {
+        optionsHtml += `<div class="option" onclick="checkAnswer(${index}, this)">${opt}</div>`;
+    });
+
+    document.getElementById("options").innerHTML = optionsHtml;
+    document.getElementById("explanation").style.display = "none";
+}
+
+function checkAnswer(index, element) {
+    let correct = quiz[current].answer;
+    let options = document.querySelectorAll(".option");
+
+    options.forEach(opt => opt.style.pointerEvents = "none");
+
+    if(index == correct) {
+        element.classList.add("correct");
+    } else {
+        element.classList.add("wrong");
+        options[correct].classList.add("correct");
+    }
+
+    document.getElementById("explanation").innerText = quiz[current].exp;
+    document.getElementById("explanation").style.display = "block";
+}
+
+function nextQuestion() {
+    if(current < quiz.length - 1) {
+        current++;
+        loadQuestion();
+    }
+}
+
+function prevQuestion() {
+    if(current > 0) {
+        current--;
+        loadQuestion();
+    }
+}
+
+loadQuestion();
+
+
+// Timer
+let totalTime = (quiz.length * 60) + (10 * 60);
+function startTimer() {
+    let timer = setInterval(function() {
+        let minutes = Math.floor(totalTime / 60);
+        let seconds = totalTime % 60;
+
+        document.getElementById("timer").innerText =
+            "Time: " + minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+
+        totalTime--;
+
+        if (totalTime < 0) {
+            clearInterval(timer);
+            alert("Time Up!");
+        }
+    }, 1000);
+}
+startTimer();
+</script>
+
+</body>
+</html>
